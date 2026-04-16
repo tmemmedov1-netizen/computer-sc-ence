@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animasiyalı Yazı</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      box-sizing: border-box;
+    }
+
+    .text {
+      color: lime;
+      font-size: 28px;
+      text-align: center;
+      width: 100%;
+      max-width: 900px;
+      line-height: 1.6;
+      animation: glow 1s infinite alternate;
+      word-wrap: break-word;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px lime;
+      }
+      to {
+        text-shadow: 0 0 30px lime, 0 0 50px green;
+      }
+    }
+
+    .typing {
+      overflow: hidden;
+      border-right: 3px solid lime;
+      white-space: nowrap;
+      width: 0;
+      margin: 0 auto;
+      animation: typing 7s steps(80, end) forwards, blink 0.7s infinite;
+    }
+
+    @keyframes typing {
+      from {
+        width: 0;
+      }
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes blink {
+      50% {
+        border-color: transparent;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .text {
+        font-size: 20px;
+      }
+
+      .typing {
+        white-space: normal;
+        border-right: none;
+        width: 100%;
+        animation: fadeIn 3s ease forwards;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="text">
+    <div class="typing">
+      Mənim adım Tofiqdir, kompüteri sevirəm və kod yazmağı öyrənməyə çalışıram.
+    </div>
+  </div>
+
+</body>
+</html>
